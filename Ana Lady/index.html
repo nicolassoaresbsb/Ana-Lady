@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- =========================================================================
+         1. TÍTULO DA ABA DO NAVEGADOR
+         Edite o texto abaixo para mudar o nome que aparece na aba do navegador.
+    ========================================================================== -->
+    <title>Para Você, Meu Amor 💖</title>
+
+    <!-- Tailwind CSS para layout responsivo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Fontes elegantes (Playfair Display, Plus Jakarta Sans e Dancing Script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- =========================================================================
+         2. CONFIGURAÇÃO DE CORES E FONTES
+         Aqui você pode ajustar os tons de rosa caso queira deixar mais claro ou escuro.
+    ========================================================================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        handwriting: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        rosa: {
+                            fundo: '#FFF5F7',       /* Cor de fundo principal bem clarinha */
+                            pastel: '#FFE4EC',      /* Rosa pastel suave para cards e seções */
+                            medio: '#F472B6',       /* Rosa médio para detalhes */
+                            vibrante: '#E11D48',    /* Rosa/Pink vibrante para botões e destaques */
+                            escuro: '#881337',      /* Tom vinho/rosa escuro para textos terem boa leitura */
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados complementares */
+        body {
+            background-color: #FFF5F7;
+            color: #4A2532;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de textura delicada de papel para a Carta de Amor */
+        .papel-carta {
+            background-color: #FFFFFF;
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(244, 114, 182, 0.12) 96%);
+            background-size: 100% 2.2rem;
+            box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.12), 0 0 1px 1px rgba(244, 114, 182, 0.2);
+        }
+
+        /* Efeito Polaroid nas fotos */
+        .polaroid {
+            background: #FFFFFF;
+            padding: 14px 14px 36px 14px;
+            box-shadow: 0 12px 28px rgba(136, 19, 55, 0.1);
+            border: 1px solid rgba(255, 228, 236, 0.9);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            box-shadow: 0 20px 35px rgba(225, 29, 72, 0.18);
+            z-index: 10;
+        }
+
+        /* Animação dos corações flutuando no fundo */
+        .heart-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseUp linear forwards;
+            opacity: 0.5;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.45;
+            }
+            80% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-rosa-escuro relative">
+
+    <!-- Container onde os corações flutuantes são gerados automaticamente -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- =========================================================================
+         MENU SUPERIOR DISCRETO
+    ========================================================================== -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/75 border-b border-pink-100 transition-all">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- EDITE AQUI: Nome ou iniciais do casal no canto esquerdo -->
+            <a href="#inicio" class="font-handwriting text-2xl sm:text-3xl text-rosa-vibrante font-bold flex items-center gap-2">
+                <span>Você & Eu</span>
+                <i data-lucide="heart" class="w-5 h-5 fill-rosa-vibrante text-rosa-vibrante"></i>
+            </a>
+
+            <!-- Links de navegação rápida -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-rosa-escuro/80">
+                <a href="#tempo" class="hover:text-rosa-vibrante transition-colors">Nosso Tempo</a>
+                <a href="#galeria" class="hover:text-rosa-vibrante transition-colors">Momentos</a>
+                <a href="#motivos" class="hover:text-rosa-vibrante transition-colors">Por que você é incrível</a>
+                <a href="#carta" class="hover:text-rosa-vibrante transition-colors">Carta</a>
+                <a href="#planos" class="hover:text-rosa-vibrante transition-colors">Planos</a>
+            </div>
+
+            <!-- Botão pequeno para música/surpresa -->
+            <button onclick="abrirSurpresa()" class="bg-rosa-pastel hover:bg-pink-200 text-rosa-vibrante px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Surpresa</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================================
+         SEÇÃO 1: ABERTURA (HERO)
+         Edite o apelido dela, o título principal e o texto de boas-vindas abaixo.
+    ========================================================================== -->
+    <header id="inicio" class="relative z-10 min-h-[88vh] flex flex-col items-center justify-center text-center px-4 py-16">
+        <!-- Brilho suave decorativo no fundo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[520px] h-[320px] sm:h-[520px] bg-pink-300/25 rounded-full blur-3xl -z-10"></div>
+
+        <!-- Tag superior -->
+        <div class="inline-flex items-center gap-2 bg-white/90 border border-pink-200 px-4 py-1.5 rounded-full shadow-sm mb-6 animate-float">
+            <span class="w-2 h-2 rounded-full bg-rosa-vibrante animate-ping"></span>
+            <!-- EDITE AQUI: Pequena frase acima do título -->
+            <span class="text-xs sm:text-sm font-semibold tracking-wide text-rosa-vibrante uppercase">
+                Um cantinho feito especialmente para você
+            </span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-rosa-escuro leading-tight max-w-4xl mb-6">
+            <!-- EDITE AQUI: Coloque o nome ou apelido carinhoso dela -->
+            Para a mulher mais <span class="text-rosa-vibrante italic font-normal">incrível</span> que eu já conheci, 
+            <span class="block mt-2 font-handwriting text-5xl sm:text-7xl text-rosa-vibrante">Ana Clara Lady 💖</span>
+        </h1>
+
+        <!-- Subtítulo carinhoso -->
+        <!-- EDITE AQUI: Seu texto introdutório -->
+        <p class="text-base sm:text-xl text-rosa-escuro/80 max-w-2xl leading-relaxed mb-10">
+            Eu fiz isso para te mostrar o quanto eu te admiro e o quanto vc me salva todos os dias, mesmo sem perceber cada risada sua me faz ter cada vez mais certeza de que eu quero casar com vc.
+        </p>
+
+        <!-- Botão de ação para rolar para baixo -->
+        <a href="#tempo" class="group bg-rosa-vibrante hover:bg-rose-700 text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-pink-500/30 transition-all duration-300 flex items-center gap-3 hover:-translate-y-1">
+            <span>Descubra o quanto eu te admiro</span>
+            <i data-lucide="arrow-down" class="w-5 h-5 group-hover:translate-y-1 transition-transform"></i>
+        </a>
+    </header>
+
+    <!-- =========================================================================
+         SEÇÃO 2: CONTADOR DE TEMPO JUNTOS
+         Para mudar a data de início, vá até o final do arquivo na seção <script>
+         e altere a variável DATA_INICIO_NAMORO.
+    ========================================================================== -->
+    <section id="tempo" class="relative z-10 py-16 px-4">
+        <div class="max-w-4xl mx-auto bg-white/85 backdrop-blur-md border border-pink-200/80 rounded-3xl p-6 sm:p-10 shadow-xl shadow-pink-200/30 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante mb-4">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+
+            <!-- EDITE AQUI: Título e subtítulo do contador -->
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-rosa-escuro mb-2">
+                Cada segundo ao seu lado é um presente
+            </h2>
+            <p class="text-sm sm:text-base text-rosa-escuro/70 mb-8">
+                Contando cada instante desde o dia em que a minha vida ficou muito mais bonita:
+            </p>
+
+            <!-- Caixas do Relógio (Atualizadas automaticamente pelo JavaScript) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+                <div class="bg-rosa-fundo border border-pink-200 rounded-2xl p-4 sm:p-5">
+                    <span id="dias" class="block font-serif text-3xl sm:text-5xl font-bold text-rosa-vibrante">0</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rosa-escuro/70 mt-1 block">Dias</span>
+                </div>
+                <div class="bg-rosa-fundo border border-pink-200 rounded-2xl p-4 sm:p-5">
+                    <span id="horas" class="block font-serif text-3xl sm:text-5xl font-bold text-rosa-vibrante">0</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rosa-escuro/70 mt-1 block">Horas</span>
+                </div>
+                <div class="bg-rosa-fundo border border-pink-200 rounded-2xl p-4 sm:p-5">
+                    <span id="minutos" class="block font-serif text-3xl sm:text-5xl font-bold text-rosa-vibrante">0</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rosa-escuro/70 mt-1 block">Minutos</span>
+                </div>
+                <div class="bg-rosa-fundo border border-pink-200 rounded-2xl p-4 sm:p-5">
+                    <span id="segundos" class="block font-serif text-3xl sm:text-5xl font-bold text-rosa-vibrante">0</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rosa-escuro/70 mt-1 block">Segundos</span>
+                </div>
+            </div>
+
+            <!-- EDITE AQUI: Legenda abaixo do relógio -->
+            <p id="data-exibicao" class="mt-6 text-xs sm:text-sm font-medium text-rosa-medio">
+                ...e mal posso esperar por todos os próximos anos juntos! 💕
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SEÇÃO 3: GALERIA DE FOTOS ESTILO POLAROID
+         COMO TROCAR AS FOTOS:
+         1. Coloque suas fotos na mesma pasta deste arquivo HTML (ex: foto1.jpg, foto2.jpg)
+            OU use um link direto da internet.
+         2. Procure por src="https://placehold.co/..." abaixo e substitua pelo nome
+            do seu arquivo (ex: src="foto1.jpg").
+         3. Edite as legendas dentro das tags <p> logo abaixo de cada foto.
+    ========================================================================== -->
+    <section id="galeria" class="relative z-10 py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-rosa-vibrante font-semibold text-sm uppercase tracking-widest">Nossas Memórias</span>
+                <!-- EDITE AQUI: Título da galeria -->
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosa-escuro mt-2 mb-4">
+                    Momentos que guardo no coração
+                </h2>
+                <p class="text-rosa-escuro/75 text-sm sm:text-base">
+                    Cada foto aqui carrega um sorriso seu que eu nunca quero esquecer.
+                </p>
+            </div>
+
+            <!-- Grade de Fotos Polaroid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 px-2 sm:px-6">
+                
+                <!-- ==================== FOTO 1 ==================== -->
+                <div class="polaroid rounded-xl -rotate-2">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 1 (ex: src="foto1.jpg") -->
+                        <img src="foto1.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FFE4EC/E11D48?text=Adicione+a+Foto+1'"
+                             alt="Nossa Foto 1" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 1 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        Eu te amo desde muito antes daquele nicolandia
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        "Primeiro" encontro
+                    </p>
+                </div>
+
+                <!-- ==================== FOTO 2 ==================== -->
+                <div class="polaroid rounded-xl rotate-2">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 2 (ex: src="foto2.jpg") -->
+                        <img src="foto2.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FCE7F3/DB2777?text=Adicione+a+Foto+2'"
+                             alt="Nossa Foto 2" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 2 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        A-mooooo o seu sorriso
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        Q sorriso lindo meudeuso
+                    </p>
+                </div>
+
+                <!-- ==================== FOTO 3 ==================== -->
+                <div class="polaroid rounded-xl -rotate-1">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 3 (ex: src="foto3.jpg") -->
+                        <img src="foto4.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FFE4EC/E11D48?text=Adicione+a+Foto+3'"
+                             alt="Nossa Foto 3" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 3 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        Lembro de como eu fiquei nervoso esse dia.
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        Nicolandiaa
+                    </p>
+                </div>
+
+                <!-- ==================== FOTO 4 ==================== -->
+                <div class="polaroid rounded-xl rotate-1">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 4 (ex: src="foto4.jpg") -->
+                        <img src="foto3.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FCE7F3/DB2777?text=Adicione+a+Foto+4'"
+                             alt="Nossa Foto 4" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 4 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        Estamos ficando muito parecidos né.
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        Dia do evento
+                    </p>
+                </div>
+
+                <!-- ==================== FOTO 5 ==================== -->
+                <div class="polaroid rounded-xl -rotate-2">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 5 (ex: src="foto5.jpg") -->
+                        <img src="foto5.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FFE4EC/E11D48?text=Adicione+a+Foto+5'"
+                             alt="Nossa Foto 5" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 5 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        Amo tirar fotos assim
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        Amo estar com vc
+                    </p>
+                </div>
+
+                <!-- ==================== FOTO 6 ==================== -->
+                <div class="polaroid rounded-xl rotate-2">
+                    <div class="aspect-square w-full overflow-hidden rounded-lg bg-pink-50">
+                        <!-- TROQUE O LINK ABAIXO PELA SUA FOTO 6 (ex: src="foto6.jpg") -->
+                        <img src="foto6.jpeg" 
+                             onerror="this.src='https://placehold.co/600x600/FCE7F3/DB2777?text=Adicione+a+Foto+6'"
+                             alt="Nossa Foto 6" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- EDITE AQUI: Legenda da Foto 6 -->
+                    <p class="font-handwriting text-2xl text-center text-rosa-escuro mt-4">
+                        Eu te amo muito
+                    </p>
+                    <p class="text-xs text-center text-rosa-escuro/60 mt-1">
+                        <!-- EDITE AQUI: Data ou local -->
+                        Eu não sei viver sem vc
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SEÇÃO 4: MOTIVOS PELOS QUAIS VOCÊ É INCRÍVEL (CARDS INTERATIVOS)
+         Quando ela clicar em cada card, uma mensagem especial é revelada!
+         Edite os títulos e as mensagens secretas diretamente abaixo.
+    ========================================================================== -->
+    <section id="motivos" class="relative z-10 py-20 px-4 bg-gradient-to-b from-transparent via-rosa-pastel/60 to-transparent">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-rosa-vibrante font-semibold text-sm uppercase tracking-widest">Admire-se pelos meus olhos</span>
+                <!-- EDITE AQUI: Título da seção -->
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosa-escuro mt-2 mb-4">
+                    Por que você é tão incrível?
+                </h2>
+                <p class="text-rosa-escuro/75 text-sm sm:text-base">
+                    Toque em cada cartão abaixo para revelar o que eu mais amo e admiro em você ✨
+                </p>
+            </div>
+
+            <!-- Grade de 6 Cards Interativos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- CARD 1 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 1 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">1. Como vc me salva</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 1 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed animate-fadeIn">
+                            Vc consegue me deixar bem de qualquer maneira, uma musica besta, uma risada sua, um abraço, um beijo, uma mensagem de bom dia, vc me salva todos os dias e nem percebe.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 2 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">2. O seu coração gigante</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 2 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed">
+                            O carinho que vc tem com todo mundo é incrivel, vc consegue ser carinhosa e respeitosa até com quem não merece, e isso me faz te admirar cada vez mais!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 3 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">3. A sua força e determinação</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 3 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed">
+                            Eu admiro demais a mulher forte, inteligente e dedicada que você é, vc sempre é forte independente do que acontece, eu queria ser como vc, te admiro demais!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="smile" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 4 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">4. O seu sorriso e a sua risada</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 4 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed">
+                            O som da sua risada é a minha música favorita. Quando eu consigo fazer vc sorrir, todos os meus problemas simplesmente somem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="star" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 5 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">5. Como é ser amado por vc</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 5 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed">
+                            Eu amo ser amado por vc, é uma sensação incrível e unica, não existem palavras para descrever como é incrivel ser amado por vc neneca.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div onclick="revelarMotivo(this)" class="cursor-pointer group bg-white border-2 border-pink-200 hover:border-rosa-vibrante rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-rosa-pastel text-rosa-vibrante flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="infinity" class="w-6 h-6"></i>
+                        </div>
+                        <span class="badge-status text-xs font-semibold bg-pink-100 text-rosa-vibrante px-3 py-1 rounded-full">
+                            Toque para abrir
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <!-- EDITE AQUI: Título do Motivo 6 -->
+                        <h3 class="font-serif text-xl font-bold text-rosa-escuro">6. Ser o meu porto seguro</h3>
+                        <!-- EDITE AQUI: Mensagem revelada ao clicar no Card 6 -->
+                        <p class="mensagem-oculta hidden text-sm text-rosa-escuro/85 mt-3 leading-relaxed">
+                            Com você eu posso ser quem eu realmente sou. Obrigado por ser minha melhor amiga, minha parceira e o amor da minha vida.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SEÇÃO 5: CARTA DE AMOR (PAPEL DELICADO)
+         Escreva aqui a sua declaração principal com as suas palavras.
+    ========================================================================== -->
+    <section id="carta" class="relative z-10 py-20 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="papel-carta rounded-3xl p-8 sm:p-14 border border-pink-200 relative">
+                
+                <!-- Selo decorativo no topo da carta -->
+                <div class="w-14 h-14 rounded-full bg-rosa-vibrante text-white flex items-center justify-center mx-auto -mt-14 sm:-mt-20 mb-8 shadow-lg shadow-pink-500/30 border-4 border-white">
+                    <i data-lucide="mail-heart" class="w-6 h-6"></i>
+                </div>
+
+                <!-- EDITE AQUI: Saudação inicial da carta -->
+                <h2 class="font-handwriting text-3xl sm:text-5xl text-rosa-vibrante mb-6">
+                    Meu amor,
+                </h2>
+
+                <!-- EDITE AQUI: Parágrafos da sua carta de amor -->
+                <div class="space-y-5 text-base sm:text-lg text-rosa-escuro/90 leading-relaxed font-normal">
+                    <p>
+                        Sempre que eu lembro do primeiro ano eu fico pensando q doido, eu to namorando a menina mais linda da escola, eu sempre quis ter coragem e ir falar com vc, mas sempre fui inseguro e acho que vc percebeu isso, mas mesmo assim vc me deu uma chance e eu sou muito grato por isso. Eu te amo muito e quero passar o resto da minha vida com vc.
+                    </p>
+                    <p>
+                        Eu fiz esse site na sua cor favorita para te lembrar, sempre que você precisar, do quanto você é especial. Não apenas para mim, mas para todos ao seu redor, vc faz a vida de todos mais leve e feliz, e eu sou muito grato por ter você na minha vida.
+                    <p>
+                        Obrigado por cada abraço apertado, por cada conversa até tarde, por me apoiar e por fazer da nossa história a minha parte favorita da vida. Eu te amo muito mais do que qualquer palavra escrita aqui poderia expressar.
+                    </p>
+                </div>
+
+                <!-- Assinatura -->
+                <div class="mt-10 pt-6 border-t border-pink-100 text-right">
+                    <p class="text-sm text-rosa-escuro/70">Com todo o meu amor,</p>
+                    <!-- EDITE AQUI: Coloque o seu nome ou apelido -->
+                    <p class="font-handwriting text-3xl sm:text-4xl text-rosa-vibrante mt-1">
+                        Do seu Amor ❤️
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SEÇÃO 6: NOSSOS PLANOS FUTUROS (CÁPSULA DO TEMPO)
+         Uma lista interativa onde vocês podem marcar os sonhos que já realizaram
+         e os próximos que vão realizar juntos!
+    ========================================================================== -->
+    <section id="planos" class="relative z-10 py-16 px-4 mb-12">
+        <div class="max-w-3xl mx-auto bg-white/90 border border-pink-200 rounded-3xl p-6 sm:p-10 shadow-lg">
+            <div class="text-center mb-8">
+                <span class="text-rosa-vibrante font-semibold text-xs sm:text-sm uppercase tracking-widest">O que vem pela frente</span>
+                <!-- EDITE AQUI: Título da lista de planos -->
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-rosa-escuro mt-1">
+                    Nossos Próximos Capítulos ✨
+                </h2>
+                <p class="text-sm text-rosa-escuro/70 mt-2">
+                    Alguns dos muitos sonhos que ainda quero viver ao seu lado (toque para marcar):
+                </p>
+            </div>
+
+            <!-- Lista de Sonhos/Planos -->
+            <div class="space-y-3" id="lista-planos">
+                
+                <!-- PLANO 1 -->
+                <div onclick="alternarPlano(this)" class="cursor-pointer flex items-center gap-4 p-4 rounded-2xl bg-rosa-fundo hover:bg-rosa-pastel/60 border border-pink-100 transition-all">
+                    <div class="check-box w-6 h-6 rounded-full border-2 border-rosa-vibrante flex items-center justify-center bg-rosa-vibrante text-white shrink-0">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <!-- EDITE AQUI: Item 1 (Já marcado como concluído por padrão) -->
+                    <span class="plano-texto text-sm sm:text-base font-medium text-rosa-escuro line-through opacity-70">
+                        Me apaixonar pela mulher mais incrível do mundo
+                    </span>
+                </div>
+
+                <!-- PLANO 2 -->
+                <div onclick="alternarPlano(this)" class="cursor-pointer flex items-center gap-4 p-4 rounded-2xl bg-rosa-fundo hover:bg-rosa-pastel/60 border border-pink-100 transition-all">
+                    <div class="check-box w-6 h-6 rounded-full border-2 border-rosa-vibrante flex items-center justify-center text-transparent shrink-0">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <!-- EDITE AQUI: Item 2 -->
+                    <span class="plano-texto text-sm sm:text-base font-medium text-rosa-escuro">
+                        Fazer a viagem dos nossos sonhos juntos ✈️
+                    </span>
+                </div>
+
+                <!-- PLANO 3 -->
+                <div onclick="alternarPlano(this)" class="cursor-pointer flex items-center gap-4 p-4 rounded-2xl bg-rosa-fundo hover:bg-rosa-pastel/60 border border-pink-100 transition-all">
+                    <div class="check-box w-6 h-6 rounded-full border-2 border-rosa-vibrante flex items-center justify-center text-transparent shrink-0">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <!-- EDITE AQUI: Item 3 -->
+                    <span class="plano-texto text-sm sm:text-base font-medium text-rosa-escuro">
+                        Construir uma familia cheia de amor e alegria juntos 🏡
+                    </span>
+                </div>
+
+                <!-- PLANO 4 -->
+                <div onclick="alternarPlano(this)" class="cursor-pointer flex items-center gap-4 p-4 rounded-2xl bg-rosa-fundo hover:bg-rosa-pastel/60 border border-pink-100 transition-all">
+                    <div class="check-box w-6 h-6 rounded-full border-2 border-rosa-vibrante flex items-center justify-center text-transparent shrink-0">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <!-- EDITE AQUI: Item 4 -->
+                    <span class="plano-texto text-sm sm:text-base font-medium text-rosa-escuro">
+                        Passar todos os aniversários juntos, comemorando cada momento especial 🎉
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         RODAPÉ
+    ========================================================================== -->
+    <footer class="relative z-10 text-center py-10 px-4 border-t border-pink-200/60 bg-white/50">
+        <!-- EDITE AQUI: Frase final do rodapé -->
+        <p class="font-handwriting text-2xl sm:text-3xl text-rosa-vibrante">
+            Feito com todo amor do mundo para você Lady 💖
+        </p>
+        <p class="text-xs text-rosa-escuro/60 mt-2">
+            Você é a minha pessoa favorita.
+        </p>
+    </footer>
+
+    <!-- =========================================================================
+         MODAL DE SURPRESA (QUANDO ELA CLICA NO BOTÃO "SURPRESA" NO TOPO)
+         Edite a mensagem especial dentro do modal abaixo!
+    ========================================================================== -->
+    <div id="modal-surpresa" class="fixed inset-0 z-50 hidden items-center justify-center bg-rosa-escuro/40 backdrop-blur-sm p-4">
+        <div class="bg-white border-2 border-pink-200 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform transition-all relative">
+            <button onclick="fecharSurpresa()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-rosa-pastel text-rosa-vibrante flex items-center justify-center hover:bg-pink-200">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-full bg-rosa-pastel text-rosa-vibrante flex items-center justify-center mx-auto mb-4 animate-bounce">
+                <i data-lucide="gift" class="w-8 h-8"></i>
+            </div>
+
+            <!-- EDITE AQUI: Título e mensagem do vale-presente / surpresa -->
+            <h3 class="font-serif text-2xl font-bold text-rosa-escuro mb-2">
+                Vale-Surpresa Especial! 🎟️💖
+            </h3>
+            <p class="text-sm sm:text-base text-rosa-escuro/80 leading-relaxed mb-6">
+                Este cartão dá direito a assistir o <strong>Filme que vc quiser qnd vc quiser e</strong> com tudo o que você mais gosta (e muitos beijos e abraços inclusos). Basta me mandar um print desta tela!
+            </p>
+
+            <button onclick="fecharSurpresa()" class="w-full bg-rosa-vibrante hover:bg-rose-700 text-white font-semibold py-3 rounded-full shadow-md transition-all">
+                Eu te amo! 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         3. JAVASCRIPT (CONFIGURAÇÃO DA DATA E INTERAÇÕES)
+    ========================================================================== -->
+    <script>
+        // Inicializa os ícones da página
+        lucide.createIcons();
+
+        /* =========================================================================
+           CONFIGURAÇÃO DA DATA DE INÍCIO DO RELACIONAMENTO
+           Altere a data abaixo no formato: "AAAA-MM-DDTHH:MM:SS"
+           Exemplo: "2024-06-12T20:00:00" (12 de Junho de 2024 às 20:00)
+        ========================================================================= */
+        const DATA_INICIO_NAMORO = new Date("2025-10-11T00:00:00");
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - DATA_INICIO_NAMORO;
+
+            // Caso a data esteja no futuro por engano, mostra zeros
+            if (diferenca < 0) {
+                return;
+            }
+
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+            const minutos = Math.floor((diferenca / 1000 / 60) % 60);
+            const segundos = Math.floor((diferenca / 1000) % 60);
+
+            document.getElementById("dias").innerText = dias;
+            document.getElementById("horas").innerText = horas.toString().padStart(2, '0');
+            document.getElementById("minutos").innerText = minutos.toString().padStart(2, '0');
+            document.getElementById("segundos").innerText = segundos.toString().padStart(2, '0');
+        }
+
+        // Atualiza o relógio a cada 1 segundo
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+
+        /* =========================================================================
+           INTERAÇÃO DOS CARDS DE "POR QUE VOCÊ É INCRÍVEL"
+        ========================================================================= */
+        function revelarMotivo(card) {
+            const mensagem = card.querySelector('.mensagem-oculta');
+            const badge = card.querySelector('.badge-status');
+
+            if (mensagem.classList.contains('hidden')) {
+                mensagem.classList.remove('hidden');
+                card.classList.add('bg-rosa-fundo', 'border-rosa-vibrante');
+                badge.innerText = '💖 Lido';
+                badge.classList.replace('bg-pink-100', 'bg-rosa-vibrante');
+                badge.classList.replace('text-rosa-vibrante', 'text-white');
+                soltarChuvaCoracoes(6);
+            } else {
+                mensagem.classList.add('hidden');
+                card.classList.remove('bg-rosa-fundo', 'border-rosa-vibrante');
+                badge.innerText = 'Toque para abrir';
+                badge.classList.replace('bg-rosa-vibrante', 'bg-pink-100');
+                badge.classList.replace('text-white', 'text-rosa-vibrante');
+            }
+        }
+
+        /* =========================================================================
+           INTERAÇÃO DA LISTA DE PLANOS FUTUROS
+        ========================================================================= */
+        function alternarPlano(item) {
+            const box = item.querySelector('.check-box');
+            const texto = item.querySelector('.plano-texto');
+
+            if (box.classList.contains('bg-rosa-vibrante')) {
+                box.classList.remove('bg-rosa-vibrante', 'text-white');
+                box.classList.add('text-transparent');
+                texto.classList.remove('line-through', 'opacity-70');
+            } else {
+                box.classList.add('bg-rosa-vibrante', 'text-white');
+                box.classList.remove('text-transparent');
+                texto.classList.add('line-through', 'opacity-70');
+                soltarChuvaCoracoes(5);
+            }
+        }
+
+        /* =========================================================================
+           MODAL DE SURPRESA
+        ========================================================================= */
+        function abrirSurpresa() {
+            const modal = document.getElementById('modal-surpresa');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            soltarChuvaCoracoes(15);
+        }
+
+        function fecharSurpresa() {
+            const modal = document.getElementById('modal-surpresa');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================================
+           EFEITO SUTIL DE CORAÇÕES FLUTUANDO NO FUNDO
+        ========================================================================= */
+        const heartsContainer = document.getElementById('hearts-container');
+        const emojisCoracao = ['💖', '💕', '🌸', '💗', '✨'];
+
+        function criarCoracao() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerText = emojisCoracao[Math.floor(Math.random() * emojisCoracao.length)];
+            
+            // Posição horizontal aleatória
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Tamanho aleatório
+            heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+            // Duração da subida aleatória
+            const duracao = Math.random() * 6 + 7;
+            heart.style.animationDuration = duracao + 's';
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duracao * 1000);
+        }
+
+        function soltarChuvaCoracoes(quantidade) {
+            for (let i = 0; i < quantidade; i++) {
+                setTimeout(criarCoracao, i * 120);
+            }
+        }
+
+        // Cria um coração suave no fundo a cada 2.2 segundos
+        setInterval(criarCoracao, 2200);
+    </script>
+</body>
+</html>
